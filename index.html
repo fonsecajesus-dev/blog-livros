@@ -3,62 +3,266 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mundo Literário da Maria E - Blog de Livros</title>
-    <link rel="stylesheet" href="style.css">
+    <title>Estante Literária | Blog de Livros</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --accent-color: #e74c3c;
+            --bg-color: #f8f9fa;
+            --text-color: #333;
+            --card-bg: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 2rem 1rem;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            font-style: italic;
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .post-card {
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .post-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .post-badge {
+            background-color: var(--accent-color);
+            color: white;
+            padding: 0.25rem 0.7rem;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            font-weight: bold;
+            display: inline-block;
+            margin: 1rem 1rem 0 1rem;
+            width: fit-content;
+            border-radius: 4px;
+        }
+
+        .post-content {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .post-title {
+            font-size: 1.4rem;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .post-author {
+            font-size: 0.9rem;
+            color: #7f8c8d;
+            margin-bottom: 1rem;
+        }
+
+        .post-excerpt {
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+            flex-grow: 1;
+        }
+
+        .read-more {
+            color: var(--accent-color);
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 0.9rem;
+            border-top: 1px solid #eee;
+            padding-top: 1rem;
+            margin-top: auto;
+            display: inline-block;
+            cursor: pointer;
+        }
+
+        .read-more:hover {
+            text-decoration: underline;
+        }
+
+        /* --- ESTILOS DO MODAL (JANELA POP-UP) --- */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            padding: 1rem;
+        }
+
+        .modal-box {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            max-width: 600px;
+            width: 100%;
+            max-height: 85vh;
+            overflow-y: auto;
+            position: relative;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.2);
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 1rem;
+            right: 1.5rem;
+            font-size: 1.8rem;
+            background: none;
+            border: none;
+            color: #95a5a6;
+            cursor: pointer;
+        }
+
+        .close-btn:hover {
+            color: var(--accent-color);
+        }
+
+        .modal-title {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+            font-size: 1.8rem;
+        }
+
+        .modal-author {
+            color: #7f8c8d;
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+
+        .modal-text {
+            font-size: 1rem;
+            line-height: 1.7;
+            color: #444;
+        }
+
+        footer {
+            background-color: var(--primary-color);
+            color: white;
+            text-align: center;
+            padding: 1.5rem;
+            margin-top: 4rem;
+            font-size: 0.9rem;
+        }
+    </style>
 </head>
 <body>
+
     <header>
-        <div class="logo">Mundo Literário Visto por Mim</div>
-        <nav>
-            <!-- Links de navegação futura -->
-        </nav>
+        <h1>📚 Estante Literária</h1>
+        <p>Resumos, críticas e indicações do mundo dos livros</p>
     </header>
-    
-    <main class="container">
-        <section class="boas-vindas">
-            <h1>Explorando Histórias</h1>
-            <p>Veja o ponto de vista de uma leitora e talvez encontre seu próximo livro para ler.</p>
-        </section>
 
-        <section class="grade-posts">
-            <!-- LIVRO 1 -->
-            <article class="cartao-livro">
-                <div class="categoria">Romance</div>
-                <h2>Resenha: Por Lugares Incríveis - Jennifer Niven</h2>
-                <p class="meta-dados">Por Maria E | 29 de Junho, 2026</p>
-                <div class="resenha-completa">
-                    <p><em>Por Lugares Incríveis</em> é uma montanha-russa emocional que aborda de forma crua e honesta a saúde mental na adolescência. A narrativa intercala as perspectivas de Violet Markey, que processa o luto pela perda da irmã, e Theodore Finch, um jovem fascinado pela morte que sofre com as oscilações de seu próprio humor.</p>
-                    <p>Quando os dois se encontram no alto da torre do colégio, nasce uma conexão instantânea. A parceria evolui durante um trabalho escolar para mapear as maravilhas de Indiana, revelando como o amor e a amizade podem iluminar os dias mais sombrios. Jennifer Niven constrói personagens dolorosamente reais, entregando um final impactante que ecoa na mente do leitor muito após o término da leitura.</p>
+    <div class="container">
+        <main class="blog-grid">
+            
+            <!-- Livro 1: Por Lugares Incríveis -->
+            <article class="post-card">
+                <span class="post-badge">Drama / Romance</span>
+                <div class="post-content">
+                    <h2 class="post-title">Por Lugares Incríveis</h2>
+                    <p class="post-author">Por Jennifer Niven</p>
+                    <p class="post-excerpt">
+                        Violet Markey e Theodore Finch se encontram no alto da torre de vigia da escola, ambos lidando com traumas profundos...
+                    </p>
+                    <span class="read-more" onclick="abrirResenha('Por Lugares Incríveis', 'Por Jennifer Niven', 'Violet Markey e Theodore Finch se encontram no alto da torre de vigia da escola, ambos lidando com traumas profundos e pensamentos autodestrutivos. Ao se unirem para um trabalho de geografia focado em descobrir os lugares incríveis do estado de Indiana, uma conexão intensa nasce entre eles.<br><br>Enquanto Violet reaprende a viver e processar o luto pela perda de sua irmã, Finch luta uma batalha dolorosa e silenciosa contra os seus próprios demônios internos e o transtorno bipolar. Uma história emocionante, visceral e reflexiva sobre o impacto do amor, as dores reais da saúde mental e a beleza dos momentos efêmeros da vida.')">Ler resenha completa →</span>
                 </div>
             </article>
 
-            <!-- LIVRO 2 -->
-            <article class="cartao-livro">
-                <div class="categoria">Romance Juvenil</div>
-                <h2>Resenha: Quem é Você, Alasca? - John Green</h2>
-                <p class="meta-dados">Por Maria E | 22 de Junho, 2026</p>
-                <div class="resenha-completa">
-                    <p>O livro acompanha Miles Halter, um adolescentebcecado por últimas palavras de pessoas famosas, que decide ir para um internato em busca do seu "Grande Talvez". Lá ele conhece Alasca Young, uma garota inteligente, divertida, instável e profundamente enigmática, que vira sua vida completamente de cabeça para baixo.</p>
-                    <p>A narrativa é dividida entre o "Antes" e o "Depois", construindo uma tensão que culmina em um evento transformador. John Green aborda de forma brilhante a complexidade das relações humanas, a idealização que fazemos das pessoas que amamos e a difícil jornada de perdoar a si mesmo diante das tragédias inevitáveis da vida.</p>
+            <!-- Livro 2: O Vilarejo -->
+            <article class="post-card">
+                <span class="post-badge">Terror / Suspense</span>
+                <div class="post-content">
+                    <h2 class="post-title">O Vilarejo</h2>
+                    <p class="post-author">Por Raphael Montes</p>
+                    <p class="post-excerpt">
+                        Em um vilarejo isolado e devastado pelo frio extremo e pela fome, a população começa a sucumbir aos seus instintos...
+                    </p>
+                    <span class="read-more" onclick="abrirResenha('O Vilarejo', 'Por Raphael Montes', 'Em um vilarejo isolado e devastado pelo frio extremo e pela fome, a população começa a sucumbir aos seus instintos mais primitivos e sombrios. O livro é dividido em sete contos interligados, onde cada história é inspirada em um dos sete pecados capitais (Asmodeu, Belzebu, Mammon, etc.).<br><br>À medida que o isolamento aumenta, a moralidade dos moradores desaparece por completo, dando lugar a assassinatos, canibalismo e perversões bizarras. O autor nacional constrói uma narrativa macabra de ritmo frenético que explora o limite absoluto da maldade humana quando todas as regras e amarras sociais são desfeitas.')">Ler resenha completa →</span>
                 </div>
             </article>
 
-            <!-- LIVRO 3 -->
-            <article class="cartao-livro">
-                <div class="categoria">Terror / Suspense</div>
-                <h2>Resenha: O Vilarejo - Raphael Montes</h2>
-                <p class="meta-dados">Por Maria E | 15 de Junho, 2026</p>
-                <div class="resenha-completa">
-                    <p>Nesta obra de terror nacional, Raphael Montes apresenta um relato macabro dividido em sete contos interligados, cada um baseado em um dos sete pecados capitais. A história se passa em um vilarejo isolado pelo frio rigoroso e pela fome, onde os moradores começam a perder a sanidade e a moralidade à medida que uma presença maligna se estabelece entre eles.</p>
-                    <p>O autor utiliza uma linguagem direta e visceral para explorar o pior da natureza humana quando levada ao extremo. Com reviravoltas chocantes e um desfecho perturbador que conecta todas as narrativas, o livro prende o leitor do início ao fim, mostrando que o verdadeiro monstro muitas vezes se esconde dentro de nós mesmos.</p>
+            <!-- Livro 3: O Alquimista -->
+            <article class="post-card">
+                <span class="post-badge">Ficção / Filosofia</span>
+                <div class="post-content">
+                    <h2 class="post-title">O Alquimista</h2>
+                    <p class="post-author">Por Paulo Coelho</p>
+                    <p class="post-excerpt">
+                        A jornada mística de Santiago, um jovem pastor andaluz que viaja de sua terra natal rumo ao deserte egípcio em busca...
+                    </p>
+                    <span class="read-more" onclick="abrirResenha('O Alquimista', 'Por Paulo Coelho', 'A jornada mística de Santiago, um jovem pastor andaluz que viaja de sua terra natal rumo ao deserto egípcio em busca de um tesouro escondido perto das Pirâmides.<br><br>Ao longo do caminho, ele encontra uma cigana, um homem que se diz rei e um alquimista, que o direcionam a ouvir seu próprio coração e a decifrar os sinais do universo. Mais do que uma caça ao tesouro física, a história se transforma em uma rica e inspiradora fábula sobre seguir a sua Lenda Pessoal e persistir diante dos obstáculos da vida.')">Ler resenha completa →</span>
                 </div>
             </article>
-        </section>
-    </main>
 
-    <footer>
-        <p>&copy; 2026 LiteraMundo Blog. Feito para amantes da leitura.</p>
-    </footer>
-</body>
-</html>
+            <!-- Livro 4: Admirável Mundo Novo -->
+            <article class="post-card">
+                <span class="post-badge">Distopia / Sci-Fi</span>
+                <div class="post-content">
+                    <h2 class="post-title">Admirável Mundo Novo</h2>
+                    <p class="post-author">Por Aldous Huxley</p>
+                    <p class="post-excerpt">
+                        Uma das distopias mais famosas do século XX apresenta uma sociedade futura totalmente controlada por engenharia...
+                    </p>
+
+
+
+
+
+
 
